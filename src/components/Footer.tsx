@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowUpRight, Mail } from 'lucide-react'
 
 interface FooterProps { onStart: (labId?: string) => void }
 

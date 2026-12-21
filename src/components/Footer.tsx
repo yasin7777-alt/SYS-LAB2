@@ -51,7 +51,11 @@ export function Footer({ onStart }: FooterProps) {
           </div>
           <div className="flex flex-col gap-4 pt-7 font-mono text-[8px] uppercase tracking-[0.12em] text-white/25 sm:flex-row sm:items-center sm:justify-between">
             <span>© 2026 SYS/LAB · Don't just learn it. Build it.</span>
-            <div className="flex items-center gap-6"><span>Made for curious minds / UTC+00</span><button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2 text-white/50 transition-colors hover:text-[#d7ff3f]">Наверх <ArrowUp size={12} /></button></div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-white/45 sm:justify-end">
+              <span>By YaSIN</span>
+              <span>Руководитель: Сауле Сериковна</span>
+              <span>Группа: ПО25-2Б</span>
+            </div>
           </div>
         </div>
       </div>

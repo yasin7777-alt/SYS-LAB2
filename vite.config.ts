@@ -20,7 +20,7 @@ export default defineConfig(async ({ mode }) => {
   }
 
   return {
-    base: mode === 'production' ? '/SYS-LAB/' : '/',
+    base: mode === 'production' ? '/SYS-LAB2/' : '/',
     plugins,
     envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
     define: processEnvDefines,

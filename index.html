@@ -7,6 +7,53 @@
     <meta name="theme-color" content="#0a0c0b" />
     <meta name="description" content="SYS/LAB — системное администрирование через практику. Linux, сети, Windows Server и виртуализация в интерактивных лабораториях." />
     <title>SYS/LAB</title>
+    <!-- Presentation experiment: Shift + 1–4 or ?size=1–4. Default: menu 2, intro 3. -->
+    <style>
+      @media (min-width: 1024px) and (max-width: 1650px) {
+        html:not([data-size="1"]) #root:has(.hero-grid) header button[aria-label="SYS/LAB — на главную"] {
+          transform: none !important;
+        }
+      }
+      @media (min-width: 1024px) {
+        html[data-size="2"] { --intro-size: clamp(20px, 1.38vw, 24px); }
+        html:is([data-size="2"], [data-size="4"]) { --menu-size: clamp(16px, 1.05vw, 18px); }
+        html:is([data-size="3"], [data-size="4"]) { --intro-size: clamp(23px, 1.72vw, 30px); }
+        html[data-size="3"] { --menu-size: clamp(18px, 1.25vw, 22px); }
+        html:not([data-size="1"]) #root:has(.hero-grid) header nav[aria-label="Основные разделы"] > button {
+          font-size: var(--menu-size) !important;
+          line-height: 1.25;
+        }
+        html:not([data-size="1"]) .hero-grid h1 + div {
+          width: min(86vw, 34em);
+          max-width: none;
+          font-size: var(--intro-size);
+          grid-template-columns: minmax(0, 1fr) auto;
+          align-items: start;
+          gap: clamp(28px, 3vw, 52px);
+        }
+        html:not([data-size="1"]) .hero-grid h1 + div > p {
+          max-width: none;
+          font-size: var(--intro-size);
+          line-height: 1.35;
+          color: #eef0e9;
+          text-wrap: pretty;
+        }
+      }
+    </style>
+    <script>
+      const requestedSize = new URLSearchParams(location.search).get('size');
+      document.documentElement.dataset.size = ['1', '2', '3'].includes(requestedSize) ? requestedSize : '4';
+      window.addEventListener('keydown', event => {
+        if (!event.shiftKey || event.ctrlKey || event.altKey || event.metaKey || event.repeat || event.defaultPrevented) return;
+        if (event.target.isContentEditable || event.target.closest('input, textarea, select')) return;
+        if (!/^Digit[1234]$/.test(event.code) || !document.querySelector('.hero-grid') || innerWidth < 1024) return;
+        const size = event.code.slice(-1);
+        document.documentElement.dataset.size = size;
+        const url = new URL(location.href);
+        url.searchParams.set('size', size);
+        history.replaceState(history.state, '', url);
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -72,9 +72,9 @@ export function CourseCatalogue({ plan, completed, planOnly, onPlanOnlyChange, o
   const visible = planOnly ? entries.filter(course => plan.includes(course.id)) : entries
 
   return (
-    <main className="min-h-screen bg-[#0a0c0b] px-5 pb-28 pt-36 text-white sm:px-8 sm:pt-44 lg:px-12 lg:pt-48">
+    <main className="courses-page min-h-screen bg-[#0a0c0b] px-5 pb-28 pt-36 text-white sm:px-8 sm:pt-44 lg:px-12 lg:pt-48">
       <div className="mx-auto max-w-[1500px]">
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45 }} className="mb-8 font-mono text-[10px] uppercase tracking-[.19em] text-[#d7ff3f]">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45 }} className="course-eyebrow mb-8 font-mono uppercase tracking-[.19em] text-[#d7ff3f]">
           SYS/LAB ACADEMY / COURSES
         </motion.div>
         <div className="grid items-end gap-10 lg:grid-cols-12">
@@ -84,8 +84,8 @@ export function CourseCatalogue({ plan, completed, planOnly, onPlanOnlyChange, o
             </motion.h1>
           </div>
           <div className="lg:col-span-4 lg:pb-1">
-            <p className="max-w-sm text-[15px] leading-relaxed text-white/50">От первых сетевых понятий до инфраструктуры. Выбери курс, изучай материал и собирай собственный план обучения.</p>
-            <div className="mt-7 inline-flex border border-white/15 p-1 syslab-meta uppercase tracking-[.035em]" role="group" aria-label="Фильтр курсов">
+            <p className="course-intro max-w-sm leading-relaxed text-white/65">От первых сетевых понятий до инфраструктуры. Выбери курс, изучай материал и собирай собственный план обучения.</p>
+            <div className="course-filter mt-7 inline-flex border border-white/15 p-1 uppercase tracking-[.035em]" role="group" aria-label="Фильтр курсов">
               <button onClick={() => onPlanOnlyChange(false)} aria-pressed={!planOnly} className={`px-4 py-2.5 transition-colors ${!planOnly ? 'bg-white text-black' : 'text-white/45 hover:text-white'}`}>Все · {entries.length}</button>
               <button onClick={() => onPlanOnlyChange(true)} aria-pressed={planOnly} className={`px-4 py-2.5 transition-colors ${planOnly ? 'bg-[#d7ff3f] text-black' : 'text-white/45 hover:text-white'}`}>Мой план · {plan.length}</button>
             </div>
@@ -112,24 +112,24 @@ export function CourseCatalogue({ plan, completed, planOnly, onPlanOnlyChange, o
                   aria-label={`Открыть ${course.name}`}
                 >
                   <div className="flex items-center justify-between lg:col-span-1 lg:block">
-                    <span className="font-mono text-xs text-[var(--track-accent)]">/{course.number}</span>
-                    <span className="font-mono text-[9px] uppercase tracking-widest text-white/30 lg:hidden">{course.level}</span>
+                    <span className="course-number font-mono text-[var(--track-accent)]">/{course.number}</span>
+                    <span className="course-mobile-level font-mono uppercase tracking-widest text-white/50 lg:hidden">{course.level}</span>
                   </div>
                   <div className="lg:col-span-5">
                     <h2 className="font-display text-[clamp(2rem,3.8vw,4rem)] font-medium leading-none tracking-[-.055em] text-white/85 transition-colors group-hover:text-white">{course.name}</h2>
-                    <p className="mt-3 font-sans text-[13px] font-medium leading-[1.5] tracking-normal text-white/55">{course.subtitle}</p>
+                    <p className="course-subtitle mt-3 font-sans font-medium leading-[1.5] tracking-normal text-white/65">{course.subtitle}</p>
                   </div>
                   <div className="lg:col-span-3">
-                    <div className="flex flex-wrap gap-x-5 gap-y-2 syslab-meta uppercase text-white/55">
+                    <div className="course-meta flex flex-wrap gap-x-5 gap-y-2 uppercase text-white/65">
                       <span>{course.duration}</span><span>{course.level}</span>
                     </div>
                     <div className="mt-4 flex items-center gap-3">
                       <div className="h-px flex-1 bg-white/15"><motion.div className="h-px origin-left bg-[var(--track-accent)]" initial={false} animate={{ scaleX: course.progress / 100 }} transition={{ duration: .5 }}/></div>
-                      <span className="syslab-meta text-white/50">{course.progress}%</span>
+                      <span className="course-progress text-white/65">{course.progress}%</span>
                     </div>
                   </div>
                   <div className="hidden flex-wrap gap-2 lg:col-span-2 lg:flex">
-                    {course.tags.map(tag => <span key={tag} className="border border-white/15 px-2.5 py-1.5 syslab-meta-small uppercase text-white/60">{tag}</span>)}
+                    {course.tags.map(tag => <span key={tag} className="course-tag border border-white/20 px-2.5 py-1.5 uppercase text-white/70">{tag}</span>)}
                   </div>
                   <div className="absolute right-0 top-8 lg:static lg:col-span-1 lg:flex lg:justify-end">
                     <span className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-white transition-all duration-300 group-hover:rotate-45 group-hover:border-[var(--track-accent)] group-hover:bg-[var(--track-accent)] group-hover:text-black lg:h-12 lg:w-12"><ArrowUpRight size={19} strokeWidth={1.5}/></span>
@@ -142,8 +142,8 @@ export function CourseCatalogue({ plan, completed, planOnly, onPlanOnlyChange, o
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="grid place-items-center border-b border-white/15 py-20 text-center">
               <BookOpen size={34} strokeWidth={1} className="mb-5 text-white/25"/>
               <h2 className="font-display text-3xl tracking-tight">В плане пока пусто</h2>
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/45">Открой курс, добавь его в план — и он появится здесь.</p>
-              <button onClick={() => onPlanOnlyChange(false)} className="mt-7 flex items-center gap-3 bg-[#d7ff3f] px-5 py-3 font-mono text-[10px] font-semibold uppercase tracking-widest text-black">Показать все курсы <ArrowRight size={15}/></button>
+              <p className="course-empty-copy mt-3 max-w-sm leading-relaxed text-white/55">Открой курс, добавь его в план — и он появится здесь.</p>
+              <button onClick={() => onPlanOnlyChange(false)} className="course-empty-action mt-7 flex items-center gap-3 bg-[#d7ff3f] px-5 py-3 font-mono font-semibold uppercase tracking-widest text-black">Показать все курсы <ArrowRight size={15}/></button>
             </motion.div>
           )}
         </div>

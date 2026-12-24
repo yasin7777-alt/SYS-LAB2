@@ -23,6 +23,52 @@
           font-size: var(--menu-size) !important;
           line-height: 1.25;
         }
+        /* Match the active desktop navigation, without resizing display titles or course pages. */
+        html[data-size]:not([data-size="1"]) #root:has(.hero-grid) {
+          & :is(#learn, #lab, #about, footer) :is(.section-kicker, .font-mono, p, pre, .text-sm, .text-xs),
+          & #learn :is(h4, [role="radio"]),
+          & #lab :is(.terminal-scroll, #lab-command, aside .min-w-0 > span),
+          & #method :is(.font-mono:has(+ h2), h2 + p:not(.font-medium), h2 + p + :is(p, div), span.font-mono) {
+            font-size: var(--menu-size) !important;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+          }
+          & #learn h4 { font-weight: 600; letter-spacing: normal; }
+          & #learn [role="radio"] > span:first-child,
+          & #lab aside button > span.rounded-full {
+            width: 1.7rem;
+            height: 1.7rem;
+            min-width: calc(var(--menu-size) + 10px);
+            min-height: calc(var(--menu-size) + 10px);
+          }
+          & #learn .flex:has(> button.flex-1 + button) { flex-wrap: wrap; }
+          & #learn button.flex-1 { flex-basis: 15em; padding-block: .6em; }
+          & #lab .terminal-scroll pre, & #learn pre, & #lab aside .truncate {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+          }
+          & #lab aside .truncate { text-align: left; }
+          & #lab aside .justify-between:has(> span.text-right),
+          & #lab .font-mono:has(> span + span),
+          & #about .flex:has(> .h-36) { flex-wrap: wrap; row-gap: .4rem; }
+          & #lab aside .grid-cols-2 > div { padding: 1rem .75rem; }
+          & #lab aside .grid-cols-2 span.uppercase { text-transform: none; }
+          & #about .grid-cols-3 span.uppercase { text-transform: none; }
+          & #about .grid-cols-3 > div.pl-5 { padding-left: .6rem; }
+          & #about .overflow-hidden:has(> .grid-cols-3) { padding: clamp(1.25rem, 1.8vw, 2.25rem); }
+          & #lab :is(aside, button) span:is([class~="text-white/30"], [class~="text-white/35"], [class~="text-white/40"], [class~="text-white/45"]) { color: #b0b8b1; }
+          & :is(#learn, #lab) .section-kicker { color: #bcc3bd; }
+          & footer .grid:has(a[href^="mailto:"]) {
+            grid-template-columns: minmax(0, 1fr) auto auto auto;
+            gap: clamp(1.25rem, 2.4vw, 3rem);
+          }
+          & footer .grid:has(a[href^="mailto:"]) > div { grid-column: auto; }
+          & footer .grid:has(a[href^="mailto:"]) > div:last-child { max-width: 17rem; }
+          & footer a[href^="mailto:"] { word-break: normal; }
+          & footer .font-mono:has(> span + div) { flex-wrap: wrap; }
+          & :is(#learn, #lab, #about, footer) :is(.section-kicker, p, .font-mono, .text-sm):is([class~="text-white/25"], [class~="text-white/30"], [class~="text-white/35"], [class~="text-white/40"], [class~="text-white/45"], [class~="text-white/50"]) { color: #bcc3bd; }
+          & #about p:is([class~="text-black/45"], [class~="text-black/50"], [class~="text-black/55"]) { color: #4a514d; }
+        }
         html:not([data-size="1"]) .hero-grid h1 + div {
           width: min(86vw, 34em);
           max-width: none;

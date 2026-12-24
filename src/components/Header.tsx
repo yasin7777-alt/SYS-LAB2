@@ -167,8 +167,8 @@ export function Header({ planCount, onOpenPlan, onOpenCourses, mode = 'home', ca
   ])
   const navRadius = useTransform(progress, [0, 1], [0, 999])
   const navPad = useTransform(progress, [0, 1], [0, 5])
-  const wordWidth = useTransform(progress, [0, 0.14, 1], [112, 108, 0])
-  const wordShift = useTransform(progress, [0, 1], [0, -114])
+  const wordWidth = useTransform(progress, [0, 0.14, 1], [145, 140, 0])
+  const wordShift = useTransform(progress, [0, 1], [0, -145])
   const wordOpacity = useTransform(progress, [0, 0.89, 1], [1, 1, 0])
   const wordMargin = useTransform(progress, [0, 1], [10, 0])
   // In the courses catalogue the original Academy PNG is revealed in full at the top.
@@ -284,7 +284,7 @@ export function Header({ planCount, onOpenPlan, onOpenCourses, mode = 'home', ca
                     src={`${import.meta.env.BASE_URL}images/syslab-mark.png`}
                     alt=""
                     draggable={false}
-                    className="relative z-20 h-9 w-auto shrink-0 object-contain sm:h-10"
+                    className="relative z-20 h-10 w-auto shrink-0 object-contain sm:h-14"
                   />
                   <motion.span
                     aria-hidden="true"
@@ -292,7 +292,7 @@ export function Header({ planCount, onOpenPlan, onOpenCourses, mode = 'home', ca
                     style={{ width: wordWidth, marginLeft: wordMargin }}
                   >
                     <motion.span
-                      className="block w-max font-display text-[20px] font-extrabold tracking-[-0.05em] text-white sm:text-[23px]"
+                      className="block w-max font-display text-[23px] font-extrabold tracking-[-0.05em] text-white sm:text-[29px]"
                       style={{ x: wordShift, opacity: wordOpacity }}
                     >
                       SYS<span className="text-[#d7ff3f]">/</span>LAB

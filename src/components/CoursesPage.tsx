@@ -138,7 +138,7 @@ export function CoursesPage({ path, onNavigate }: Props) {
     document.title = detail ? 'База Сисадмина | SYS/LAB Academy' : 'SYS/LAB Academy — Курсы'
     return () => { document.title = 'SYS/LAB' }
   }, [detail])
-  return <div className="min-h-screen bg-[#090b0a] text-white">
+  return <div className={`min-h-screen bg-[#090b0a] text-white ${detail ? "academy-course-page" : ""}`}>
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#090b0a]/95 backdrop-blur-xl">
       <div className="flex h-[72px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         <button onClick={() => onNavigate('/')} className="flex items-center gap-3" aria-label="SYS/LAB Academy на главную">
@@ -158,7 +158,7 @@ export function CoursesPage({ path, onNavigate }: Props) {
         <span className="flex items-center gap-4 text-lg font-bold transition group-hover:text-[#d7ff3f]">Открыть курс <ArrowRight/></span>
       </button>
       <div className="font-mono text-xs text-white/45">Завершено: {done.length} / {lessons.length} ({progress}%)</div>
-    </main> : <main className="grid min-h-[calc(100vh-72px)] grid-cols-1 lg:grid-cols-[minmax(270px,24%)_minmax(0,1fr)]">
+    </main> : <main className="academy-course-detail grid min-h-[calc(100vh-72px)] grid-cols-1 lg:grid-cols-[minmax(270px,24%)_minmax(0,1fr)]">
       <aside className="border-b border-white/10 bg-[#0b0e0c] lg:sticky lg:top-[72px] lg:h-[calc(100vh-72px)] lg:overflow-y-auto lg:border-b-0 lg:border-r lg:border-white/10">
         <div className="pl-4 pr-5 pb-7 pt-9 sm:pl-6 sm:pr-7 lg:pl-6 lg:pr-8 xl:pl-8 xl:pr-10">
           <div className="font-mono text-[11px] uppercase tracking-[.19em] text-white/40">SYS/LAB ACADEMY</div>

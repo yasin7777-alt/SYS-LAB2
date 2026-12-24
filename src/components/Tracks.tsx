@@ -152,18 +152,18 @@ export function TrackDialog({ track, inPlan, onClose, onTogglePlan, onOpenLab }:
             className="h-full w-full max-w-[760px] overflow-y-auto border-l border-white/15 bg-[#101312]"
           >
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/10 bg-[#101312]/90 px-5 py-4 backdrop-blur-xl sm:px-9">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">SYS/LAB · TRACK_{track.number}</span>
+              <span className="track-dialog-eyebrow font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">SYS/LAB · TRACK_{track.number}</span>
               <button ref={closeRef} onClick={onClose} className="grid h-10 w-10 place-items-center border border-white/15 transition-colors hover:bg-white hover:text-black" aria-label="Закрыть описание трека"><X size={18} /></button>
             </div>
             <div className="px-5 py-10 sm:px-9 sm:py-12">
-              <div className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.16em]" style={{ color: track.accent }}><span className="h-1.5 w-1.5 rounded-full bg-current" />{track.level} · {track.duration}</div>
+              <div className="track-dialog-level flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.16em]" style={{ color: track.accent }}><span className="h-1.5 w-1.5 rounded-full bg-current" />{track.level} · {track.duration}</div>
               <h2 id="track-dialog-title" className="mt-6 font-display text-[clamp(2.8rem,7vw,5.4rem)] font-medium leading-[0.9] tracking-[-0.06em]">{track.title}</h2>
               <p className="mt-4 font-sans text-[13px] font-medium leading-[1.5] tracking-normal text-white/60">{track.englishTitle}</p>
-              <p className="mt-8 max-w-[620px] text-base leading-[1.75] text-white/60">{track.description}</p>
+              <p className="track-dialog-description mt-8 max-w-[620px] text-base leading-[1.75] text-white/60">{track.description}</p>
 
               <div className="mt-9 border-l-2 py-1 pl-5" style={{ borderColor: track.accent }}>
-                <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">Результат</span>
-                <p className="mt-2 text-sm leading-relaxed text-white/80">{track.outcome}</p>
+                <span className="track-dialog-result-label font-mono text-[9px] uppercase tracking-[0.16em] text-white/35">Результат</span>
+                <p className="track-dialog-result mt-2 text-sm leading-relaxed text-white/80">{track.outcome}</p>
               </div>
 
               <div className="mt-10 flex flex-wrap gap-2">
@@ -191,11 +191,11 @@ export function TrackDialog({ track, inPlan, onClose, onTogglePlan, onOpenLab }:
                 <button onClick={() => onTogglePlan(track)} className={`flex min-h-14 items-center justify-center gap-3 border px-4 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors ${inPlan ? 'border-white/25 text-white hover:bg-white/5' : 'border-transparent bg-white text-black hover:bg-[#d7ff3f]'}`}>
                   {inPlan ? <Check size={16} /> : <Plus size={16} />}{inPlan ? 'В моём плане' : 'Добавить в план'}
                 </button>
-                <button onClick={() => { onClose(); onOpenLab(track.labId) }} className="flex min-h-14 items-center justify-center gap-3 bg-[#d7ff3f] px-4 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-black transition-colors hover:bg-white">
+                <button onClick={() => { onClose(); onOpenLab(track.labId) }} className="track-dialog-action flex min-h-14 items-center justify-center gap-3 bg-[#d7ff3f] px-4 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-black transition-colors hover:bg-white">
                   Открыть lab <ArrowUpRight size={16} />
                 </button>
               </div>
-              <p className="mt-4 text-center font-mono text-[8px] uppercase tracking-wider text-white/25">План и прогресс хранятся локально · без регистрации</p>
+              <p className="track-dialog-footnote mt-4 text-center font-mono text-[8px] uppercase tracking-wider text-white/25">План и прогресс хранятся локально · без регистрации</p>
             </div>
           </motion.div>
         </motion.div>

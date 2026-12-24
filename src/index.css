@@ -441,3 +441,112 @@ section {
   #root .courses-page .course-intro { font-size: 15px !important; }
   #root .courses-page .course-subtitle { font-size: 14px !important; }
 }
+
+
+/* SYS/LAB Academy — readable typography across every lesson in Base Sysadmin.
+   Scoped to the course detail view so the home page and terminal remain unchanged. */
+#root .academy-course-page header button {
+  font-size: 15px !important;
+  line-height: 1.45 !important;
+}
+
+#root .academy-course-detail aside .font-mono,
+#root .academy-course-detail article .font-mono {
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  letter-spacing: .015em !important;
+}
+
+#root .academy-course-detail aside > div > div:not([class*="h-"]) {
+  line-height: 1.55;
+}
+
+#root .academy-course-detail aside nav button {
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+  min-height: 52px;
+}
+
+#root .academy-course-detail aside nav button > span:first-child {
+  font-size: 15px !important;
+}
+
+#root .academy-course-detail article {
+  font-size: 18px;
+}
+
+#root .academy-course-detail article p {
+  font-size: 18px !important;
+  line-height: 1.85 !important;
+}
+
+#root .academy-course-detail article [class~="text-xs"],
+#root .academy-course-detail article [class~="text-[10px]"],
+#root .academy-course-detail article [class~="text-[11px]"],
+#root .academy-course-detail article [class~="text-[12px]"] {
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+}
+
+#root .academy-course-detail article [class~="text-sm"] {
+  font-size: 16px !important;
+  line-height: 1.65 !important;
+}
+
+#root .academy-course-detail article [class~="text-[15px]"],
+#root .academy-course-detail article [class~="text-[16px]"],
+#root .academy-course-detail article [class~="text-[17px]"] {
+  font-size: 18px !important;
+  line-height: 1.85 !important;
+}
+
+#root .academy-course-detail article button {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+#root .academy-course-detail article section[aria-label="Викторина"] button span,
+#root .academy-course-detail article section[aria-label="Викторина"] button {
+  font-size: 18px !important;
+  line-height: 1.55 !important;
+}
+
+#root .academy-course-detail article section[aria-label="Видео урока"] video,
+#root .academy-course-detail article pre,
+#root .academy-course-detail article code {
+  font-family: "IBM Plex Mono", Consolas, monospace !important;
+  letter-spacing: normal !important;
+}
+
+@media (max-width: 1023px) {
+  #root .academy-course-detail article p,
+  #root .academy-course-detail article [class~="text-[15px]"],
+  #root .academy-course-detail article [class~="text-[16px]"],
+  #root .academy-course-detail article [class~="text-[17px]"] {
+    font-size: 17px !important;
+    line-height: 1.8 !important;
+  }
+
+  #root .academy-course-detail aside nav button {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  #root .academy-course-detail article p,
+  #root .academy-course-detail article [class~="text-[15px]"],
+  #root .academy-course-detail article [class~="text-[16px]"],
+  #root .academy-course-detail article [class~="text-[17px]"] {
+    font-size: 16px !important;
+    line-height: 1.75 !important;
+  }
+
+  #root .academy-course-detail article [class~="text-xs"],
+  #root .academy-course-detail article [class~="text-sm"] {
+    font-size: 14px !important;
+  }
+
+  #root .academy-course-detail aside nav button {
+    font-size: 15px !important;
+  }
+}

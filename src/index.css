@@ -297,3 +297,81 @@ section {
 #root footer .syslab-meta-small:last-of-type {
   display: none !important;
 }
+
+
+/* SYS/LAB 2 — presentation typography experiment.
+   Bring small interface copy up to the visual scale of the home navigation.
+   Terminal commands, code, logs and SVG micro-diagrams remain untouched. */
+@media (min-width: 1024px) {
+  #root .nav-link {
+    font-size: 16px !important;
+    line-height: 1.35 !important;
+    font-weight: 650 !important;
+  }
+
+  #root .section-kicker {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+
+  #root .syslab-meta,
+  #root .syslab-meta-small {
+    font-size: 15px !important;
+    line-height: 1.45 !important;
+    letter-spacing: 0 !important;
+  }
+
+  /* Small Tailwind utility labels used across home, lab and course pages. */
+  #root :is(
+    [class~="text-[7px]"], [class~="text-[8px]"], [class~="text-[9px]"],
+    [class~="text-[10px]"], [class~="text-[11px]"], [class~="text-[12px]"],
+    [class~="text-xs"]
+  ):not(pre):not(code):not(input):not(textarea):not(.terminal-scroll):not(svg *) {
+    font-size: 15px !important;
+    line-height: 1.45 !important;
+  }
+
+  #root :is([class~="text-[13px]"], [class~="text-sm"]):not(pre):not(code):not(input):not(textarea):not(.terminal-scroll) {
+    font-size: 15px !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Preserve the compact but readable system status column in the lab. */
+  #root #lab aside .font-mono:not(pre):not(code) {
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+  }
+
+  /* Navigation plan counter and action labels match the nav scale. */
+  #root header :is([class~="text-[9px]"], [class~="text-[10px]"], [class~="text-[11px]"], [class~="text-xs"]) {
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  #root .nav-link { font-size: 14px !important; }
+  #root .section-kicker,
+  #root .syslab-meta,
+  #root .syslab-meta-small { font-size: 13px !important; }
+  #root :is(
+    [class~="text-[7px]"], [class~="text-[8px]"], [class~="text-[9px]"],
+    [class~="text-[10px]"], [class~="text-[11px]"], [class~="text-[12px]"],
+    [class~="text-xs"]
+  ):not(pre):not(code):not(input):not(textarea):not(.terminal-scroll) {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
+}
+
+/* Keep terminal output and code typography precise for the simulator. */
+#root .terminal-scroll,
+#root .terminal-scroll *,
+#root #lab input,
+#root #lab pre,
+#root #learn pre,
+#root code,
+#root pre {
+  font-family: "IBM Plex Mono", Consolas, monospace !important;
+  letter-spacing: normal !important;
+}
